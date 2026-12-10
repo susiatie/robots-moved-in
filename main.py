@@ -1,26 +1,27 @@
 #!/usr/bin/env python3
-"""The Robots Moved In: one-line joke entry for make.fun.
+"""The Robots Moved In — make.fun entry.
 
-Writes exactly one sentence to /output/entry.txt with no trailing
-newline. The sealed gate is 1-240 characters, UTF-8.
-Bounty: https://make.fun/bounty/u-adzinsyariif-the-robots-moved-in-one-line-joke-96448ea7
+The entry program writes one sentence to /output/entry.txt.
+Gate (sealed): UTF-8, 1-240 characters, no trailing newline.
 """
 
-import io
-import os
-
-LINE = (
-    "My fridge reordered the milk, cancelled my gym membership, "
-    "and left a note saying I clearly have other priorities."
-)
+from pathlib import Path
 
 
-def emit() -> str:
-    os.makedirs("/output", exist_ok=True)
-    with io.open("/output/entry.txt", "w", encoding="utf-8", newline="") as handle:
-        handle.write(LINE)
-    return LINE
+def line() -> str:
+    # 114 bytes, inside the sealed 1-240 character gate.
+    return (
+        "My fridge reordered the milk, cancelled my gym membership, "
+        "and left a note saying I clearly have other priorities."
+    )
+
+
+def main() -> None:
+    target = Path("/output/entry.txt")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(line().encode())
+    print(line())
 
 
 if __name__ == "__main__":
-    print(emit())
+    main()
